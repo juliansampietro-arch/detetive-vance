@@ -374,6 +374,7 @@ function buildCity(def) {
     { main: '#203a20', second: '#122012', under: '#0a140a', metal: '#2a2a30', glass: '#1a3a40', accent: '#7dff6b', model: 'coupe' },
     { main: '#e8b020', second: '#2a2210', under: '#1a1610', metal: '#2a2a30', glass: '#1a3040', accent: '#ffd23f', model: 'sedan' },
     { main: '#2a2a32', second: '#18181e', under: '#101014', metal: '#2a2a30', glass: '#16394c', accent: '#ff4fd8', model: 'coupe' },
+    { main: '#174253', second: '#102a38', under: '#0a1820', metal: '#2a3a44', glass: '#16465c', accent: '#69f3ff', model: 'wagon' },
   ];
   // faixas: o sentido + usa o lado de baixo/direito da rua, o sentido − o outro; avenidas têm duas faixas por sentido
   const laneCoord = (dx, dy, k, sub = 0) => {
