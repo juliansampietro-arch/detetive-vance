@@ -1515,6 +1515,32 @@ function drawHoverCar(x, y, ang, t, opts = {}) {
   const [ra, rb] = [P(-0.97, -0.22, zl), P(-0.97, 0.22, zl)];
   ctx.strokeStyle = '#ff2a4a'; ctx.lineWidth = 0.9;
   ctx.beginPath(); ctx.moveTo(...ra); ctx.lineTo(...rb); ctx.stroke();
+
+  // Feixes direcionais dos faróis projetados no piso.
+  if (!opts.parked) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const side of [-1, 1]) {
+      const a = P(0.98, side * 0.13, 1.1);
+      const b = P(5.8, side * 1.18, 0);
+      const c = P(5.8, side * 0.08, 0);
+      const d = P(0.98, side * 0.04, 1.1);
+      const beam = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+      beam.addColorStop(0, 'rgba(196,235,255,0.15)');
+      beam.addColorStop(1, 'rgba(110,205,255,0.008)');
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...c); ctx.lineTo(...d);
+      ctx.closePath(); ctx.fill();
+    }
+    const pulse = 0.12 + 0.08 * (0.5 + 0.5 * Math.sin(t * 8 + x));
+    const under = ctx.createRadialGradient(gx, gy + 1, 1, gx, gy + 1, 13);
+    under.addColorStop(0, rgba(L.accent, pulse));
+    under.addColorStop(1, rgba(L.accent, 0));
+    ctx.fillStyle = under;
+    ctx.fillRect(gx - 13, gy - 8, 26, 18);
+    ctx.restore();
+  }
 }
 
 function drawRain(t, alpha = 0.4) {
