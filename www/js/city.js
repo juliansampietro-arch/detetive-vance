@@ -1178,7 +1178,7 @@ function driveKeys() {
   return {
     steer: (k('arrowright') || k('d') ? 1 : 0) - (k('arrowleft') || k('a') ? 1 : 0),
     gas: spaceGas || k('arrowup') || k('w'),
-    brake: k('arrowdown') || k('s'),
+    brake: k('arrowdown') || k('s') || window.driveReverse,
   };
 }
 
