@@ -213,3 +213,43 @@
 @media (prefers-reduced-motion: reduce) {
   #title .case-card { transition: none; }
 }
+
+
+/* RELEASE 2026.12.11 — identificação visual inequívoca da versão de teste */
+#build-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  margin: .35em 0 .75em;
+  padding: .42em .8em;
+  color: #ffb9e8;
+  border: 1px solid rgba(255,79,200,.72);
+  border-left: 4px solid #ff4fc8;
+  background: linear-gradient(90deg, rgba(75,17,65,.92), rgba(17,22,43,.88));
+  font: 700 clamp(10px, 1.1em, 14px)/1.2 var(--display, sans-serif);
+  letter-spacing: .2em;
+  text-shadow: 0 0 12px rgba(255,79,200,.48);
+  box-shadow: 0 0 24px rgba(255,79,200,.16), inset 0 1px rgba(255,255,255,.08);
+}
+#build-stamp::before {
+  content: "●";
+  color: #72ffcf;
+  font-size: .8em;
+  text-shadow: 0 0 9px #72ffcf;
+}
+#title .title-in {
+  outline: 1px solid rgba(98,242,255,.12);
+  outline-offset: 5px;
+}
+#title h1 {
+  font-size: clamp(2.4em, 6.2vw, 5.4em);
+  line-height: .92;
+}
+#title .case-card {
+  min-width: min(24em, 78vw);
+  padding: 1em 1.2em;
+}
+@media (max-height: 600px) {
+  #build-stamp { margin: .1em 0 .25em; padding: .28em .6em; }
+  #title h1 { font-size: clamp(2em, 5.2vw, 4.2em); }
+}
