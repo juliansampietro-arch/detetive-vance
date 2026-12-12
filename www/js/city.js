@@ -526,6 +526,12 @@ function buildCity(def) {
           } else if (vert && !horiz && x % 10 === 0 && y % 2 === 0) diamond(x + 0.94, y + 0.15, 0.12, 0.6, 0, 'rgba(255,210,63,0.6)');
           else if (horiz && !vert && y % 10 === 0 && x % 2 === 0) diamond(x + 0.15, y + 0.94, 0.6, 0.12, 0, 'rgba(255,210,63,0.6)');
           if (n === 3) diamond(x + 0.25, y + 0.3, 0.5, 0.4, 0, ['rgba(255,79,216,0.06)', 'rgba(56,246,255,0.06)', 'rgba(255,210,63,0.06)'][(x + y) % 3]);
+          // Poças pequenas e determinísticas: reflexos azulados/rosados quebram a repetição do asfalto.
+          if (n === 1 && (x * 13 + y * 7) % 9 === 0) {
+            const puddleCol = (x + y) % 2 ? 'rgba(78,205,232,0.13)' : 'rgba(218,92,190,0.10)';
+            diamond(x + 0.16, y + 0.31, 0.62, 0.24, 0, puddleCol);
+            diamond(x + 0.28, y + 0.36, 0.25, 0.035, 0, 'rgba(220,245,255,0.18)');
+          }
           break;
         }
         case T.WALK: case T.CTWALK: {
