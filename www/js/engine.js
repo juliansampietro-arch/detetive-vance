@@ -1377,12 +1377,22 @@ const CAR_MODELS = (() => {
       part('cabin', shape(0.42, -0.62, 0.38, 0.08), shape(0.24, -0.54, 0.33, 0.08), 4.6, 7.8, 'glass'),
       part('roof', shape(0.24, -0.54, 0.33, 0.08), shape(0.21, -0.51, 0.31, 0.08), 7.8, 8.6, 'second'),
     ],
+    // Utilitário urbano aerodinâmico: cabine alta, teto longo e bagageiro integrado.
+    wagon: [
+      ...wheels(0.62, -0.66, 0.43, 0.17, 3.1),
+      part('skirt', shape(1.0, -1.0, 0.43, 0.1), shape(0.99, -0.99, 0.43, 0.1), 1.0, 2.0, 'under'),
+      part('body', shape(1.0, -1.0, 0.43, 0.1), shape(0.96, -0.98, 0.41, 0.1), 2.0, 4.8, 'main', { stripe: 0.48 }),
+      part('cabin', shape(0.48, -0.76, 0.39, 0.08), shape(0.38, -0.72, 0.36, 0.08), 4.8, 8.0, 'glass'),
+      part('roof', shape(0.38, -0.72, 0.36, 0.08), shape(0.34, -0.68, 0.34, 0.08), 8.0, 8.7, 'second'),
+      part('rack', rect(-0.62, 0.28, -0.3, 0.3), rect(-0.62, 0.28, -0.3, 0.3), 8.7, 9.1, 'metal'),
+    ],
   };
 })();
 
 const CAR_LIVERY = {
   vance:  { main: '#3e2656', second: '#24143a', under: '#141018', metal: '#2a2a34', glass: '#16394c', accent: '#ff4fd8', model: 'coupe' },
   police: { main: '#d8dde8', second: '#1c2c5a', under: '#161c2c', metal: '#2a3040', glass: '#173a52', accent: '#38a0ff', model: 'spinner', police: true },
+  city_wagon: { main: '#174253', second: '#102a38', under: '#0a1820', metal: '#2a3a44', glass: '#16465c', accent: '#69f3ff', model: 'wagon' },
 };
 
 // (x, y) = centro em tiles; ang = direção no mapa (0 = +x)
@@ -1515,6 +1525,32 @@ function drawHoverCar(x, y, ang, t, opts = {}) {
   const [ra, rb] = [P(-0.97, -0.22, zl), P(-0.97, 0.22, zl)];
   ctx.strokeStyle = '#ff2a4a'; ctx.lineWidth = 0.9;
   ctx.beginPath(); ctx.moveTo(...ra); ctx.lineTo(...rb); ctx.stroke();
+
+  // Feixes direcionais dos faróis projetados no piso.
+  if (!opts.parked) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const side of [-1, 1]) {
+      const a = P(0.98, side * 0.13, 1.1);
+      const b = P(5.8, side * 1.18, 0);
+      const c = P(5.8, side * 0.08, 0);
+      const d = P(0.98, side * 0.04, 1.1);
+      const beam = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+      beam.addColorStop(0, 'rgba(196,235,255,0.15)');
+      beam.addColorStop(1, 'rgba(110,205,255,0.008)');
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...c); ctx.lineTo(...d);
+      ctx.closePath(); ctx.fill();
+    }
+    const pulse = 0.12 + 0.08 * (0.5 + 0.5 * Math.sin(t * 8 + x));
+    const under = ctx.createRadialGradient(gx, gy + 1, 1, gx, gy + 1, 13);
+    under.addColorStop(0, rgba(L.accent, pulse));
+    under.addColorStop(1, rgba(L.accent, 0));
+    ctx.fillStyle = under;
+    ctx.fillRect(gx - 13, gy - 8, 26, 18);
+    ctx.restore();
+  }
 }
 
 function drawRain(t, alpha = 0.4) {

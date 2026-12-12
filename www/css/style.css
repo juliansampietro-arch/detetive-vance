@@ -600,3 +600,296 @@ button.pad-focus { border-color: #fff !important; color: #fff; box-shadow: 0 0 0
 .node.cur text { fill: #fff; font-weight: 700; }
 .node.sel circle:not(.hit):not(.cur-ring) { stroke: #fff !important; stroke-width: 5; }
 .node .sel-badge { fill: #ffd23f; font-weight: 700; font-size: 14px; font-family: var(--head, sans-serif); }
+
+
+/* ============================================================
+   DETETIVE VANCE — acabamento visual noir (camada não invasiva)
+   Mantém layout, controles e lógica existentes.
+   ============================================================ */
+:root {
+  --panel: rgba(7, 11, 25, .88);
+  --line: rgba(72, 210, 232, .42);
+  --cyan: #69f3ff;
+  --pink: #ff65c8;
+  --purple: #8c70ff;
+  --text: #edf7ff;
+  --muted: #9eafc5;
+}
+#game {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(22, 38, 72, .18), transparent 68%),
+    #050711;
+}
+#game::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(3, 7, 17, .18), transparent 18%, transparent 78%, rgba(3, 7, 17, .28)),
+    radial-gradient(ellipse at center, transparent 52%, rgba(1, 4, 12, .34) 100%);
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, .28);
+}
+#screen {
+  filter: saturate(1.08) contrast(1.035);
+}
+button {
+  border-color: rgba(105, 243, 255, .28);
+  background: linear-gradient(180deg, rgba(24, 35, 61, .94), rgba(10, 16, 34, .96));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 5px 16px rgba(0,0,0,.2);
+  transition: background .18s ease, border-color .18s ease, color .18s ease,
+    box-shadow .18s ease, transform .18s ease;
+}
+button:hover, button:focus-visible, button.pad-focus {
+  border-color: var(--cyan);
+  background: linear-gradient(180deg, rgba(28, 62, 82, .96), rgba(12, 29, 48, .98));
+  box-shadow: 0 0 0 1px rgba(105,243,255,.35), 0 0 20px rgba(56,246,255,.2);
+}
+.panel, .modal {
+  background: linear-gradient(145deg, rgba(11, 18, 36, .96), rgba(8, 8, 23, .94));
+  border-color: rgba(105, 243, 255, .32);
+  box-shadow: 0 18px 55px rgba(0,0,0,.48), 0 0 28px rgba(56, 190, 220, .10),
+    inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter: blur(14px) saturate(1.18);
+}
+.panel-title, .modal-head {
+  text-shadow: 0 0 14px rgba(105,243,255,.25);
+}
+#hud {
+  background: linear-gradient(180deg, rgba(3,7,17,.92), rgba(3,7,17,.52) 68%, transparent);
+}
+#minimap {
+  border-color: rgba(105,243,255,.52);
+  box-shadow: 0 0 18px rgba(56,246,255,.10), inset 0 0 18px rgba(56,246,255,.06);
+}
+#toast, #prompt {
+  background: rgba(6, 14, 29, .94);
+  border-color: rgba(105,243,255,.52);
+  box-shadow: 0 10px 35px rgba(0,0,0,.38), 0 0 22px rgba(56,246,255,.12);
+  backdrop-filter: blur(12px);
+}
+#dlg-portrait, .call-side canvas {
+  border-color: rgba(105,243,255,.4);
+  box-shadow: 0 0 18px rgba(56,246,255,.10);
+}
+.ev-item.active, .options button.choice {
+  background: linear-gradient(100deg, rgba(56,246,255,.13), rgba(176,76,255,.08));
+}
+#drive-btns button, #btn-action, #joy {
+  box-shadow: 0 0 24px rgba(56,246,255,.16), inset 0 0 18px rgba(255,255,255,.05);
+}
+#btn-gas {
+  background: radial-gradient(circle at 35% 28%, rgba(125,255,107,.62), rgba(13,58,38,.94));
+}
+#btn-park {
+  background: radial-gradient(circle at 35% 28%, rgba(75,190,255,.62), rgba(12,34,72,.94));
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* ============================================================
+   FASE 2 — acabamento de exploração, direção e interiores
+   Camada visual adicional; não altera colisões nem estado do jogo.
+   ============================================================ */
+
+/* Leitura mais clara dos elementos de exploração */
+#hud-left, #hud-right { text-shadow: 0 1px 5px rgba(0,0,0,.8); }
+#objective, #gps-line, #act-label {
+  text-shadow: 0 1px 4px #02050d, 0 0 12px rgba(105,243,255,.14);
+}
+#needs .bar {
+  background: rgba(2,7,16,.82);
+  border: 1px solid rgba(105,243,255,.22);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.55);
+}
+#needs .bar i { filter: drop-shadow(0 0 4px currentColor); }
+
+/* Controles de direção com estados táteis mais legíveis */
+#drive-btns button {
+  position: relative;
+  border-width: 1px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+#drive-btns button:active,
+#drive-btns button.on {
+  transform: scale(.94);
+  filter: brightness(1.22);
+}
+#btn-gas small, #btn-park small {
+  color: rgba(245,250,255,.88);
+  text-shadow: 0 1px 3px #000;
+}
+#btn-gas:focus-visible, #btn-park:focus-visible,
+#btn-action:focus-visible, #joy:focus-visible {
+  outline: 2px solid #eafcff;
+  outline-offset: 3px;
+}
+
+/* Interiores: painéis, vitrines e diálogos com hierarquia mais nítida */
+.panel, .modal { color: #edf7ff; }
+.panel-title, .modal-head {
+  letter-spacing: .16em;
+  border-bottom-color: rgba(105,243,255,.22);
+}
+.options > button {
+  min-height: 2.65em;
+  border-radius: 7px;
+}
+.options > button:active { transform: translateY(1px); }
+.ev-item, #ev-detail, #palace-info {
+  scrollbar-color: rgba(105,243,255,.45) rgba(4,9,20,.55);
+}
+#dialogue, #call { border-left: 2px solid rgba(105,243,255,.35); }
+
+/* Feedback visual consistente em toque, mouse e controle */
+button:active {
+  filter: brightness(1.18);
+}
+button:focus-visible {
+  outline: 2px solid rgba(105,243,255,.92);
+  outline-offset: 2px;
+}
+button:disabled {
+  filter: grayscale(.55);
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* Telas compactas: não deixar controles de condução encobrirem a ação */
+@media (max-width: 760px) {
+  #drive-btns { gap: .65em; right: calc(1em + var(--safe-r)); bottom: 1em; }
+  #btn-park { width: 4em; height: 4em; }
+  #btn-gas { width: 5.4em; height: 5.4em; }
+  #drive-btns small { font-size: .58em; }
+}
+@media (max-height: 520px) {
+  #drive-btns { bottom: .65em; }
+  #btn-park { width: 3.6em; height: 3.6em; }
+  #btn-gas { width: 4.8em; height: 4.8em; }
+}
+
+/* Movimento reduzido também respeita os novos estados de interação */
+@media (prefers-reduced-motion: reduce) {
+  #drive-btns button, .options > button { transition: none !important; }
+}
+
+
+/* Controles adicionais de condução: velocímetro e freio/ré */
+#drive-speed {
+  min-width: 4.8em; padding: .45em .55em; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .05em;
+  color: #eafcff; background: rgba(4,10,22,.88);
+  border: 1px solid rgba(105,243,255,.38); border-radius: 9px;
+  box-shadow: inset 0 0 16px rgba(56,246,255,.08), 0 0 16px rgba(0,0,0,.3);
+  font-family: var(--head, monospace); font-variant-numeric: tabular-nums;
+}
+#drive-speed b { font-size: 1.55em; line-height: 1; letter-spacing: .06em; }
+#drive-speed small { font-size: .55em; letter-spacing: .18em; color: var(--cyan); }
+#btn-reverse {
+  width: 4.4em; height: 4.4em; color: #ffdca0;
+  background: radial-gradient(circle at 35% 28%, rgba(255,177,76,.58), rgba(75,37,20,.96));
+  border-color: rgba(255,190,110,.48);
+}
+#btn-reverse.on, #btn-reverse:active {
+  filter: brightness(1.28); box-shadow: 0 0 22px rgba(255,177,76,.28);
+}
+@media (max-width: 760px) {
+  #drive-speed { min-width: 4.1em; }
+  #btn-reverse { width: 3.9em; height: 3.9em; }
+}
+
+
+/* FASE 3 — leitura de cabine e acabamento dos ambientes */
+#drive-btns {
+  align-items: center;
+  padding: .55em;
+  gap: .5em;
+  border: 1px solid rgba(105,243,255,.2);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(5,12,25,.84), rgba(12,9,28,.72));
+  box-shadow: 0 12px 32px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+#drive-speed {
+  position: relative;
+  min-width: 5.1em;
+  min-height: 4.4em;
+  border-radius: 11px;
+  border-color: rgba(105,243,255,.55);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(34,94,116,.28), transparent 70%),
+    rgba(2,8,18,.94);
+}
+#drive-speed::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(105,243,255,.12);
+  border-radius: 8px;
+  pointer-events: none;
+}
+#drive-speed b { text-shadow: 0 0 12px rgba(105,243,255,.5); }
+#drive-speed small { color: #9df8ff; }
+#btn-reverse, #btn-park, #btn-gas {
+  border-radius: 12px;
+  box-shadow: inset 0 1px rgba(255,255,255,.14), 0 5px 14px rgba(0,0,0,.28);
+}
+#btn-reverse span, #btn-park span, #btn-gas span {
+  font-size: 1.3em;
+  line-height: 1;
+}
+#btn-gas {
+  border-color: rgba(125,255,150,.52);
+  box-shadow: inset 0 1px rgba(255,255,255,.14), 0 0 18px rgba(90,255,145,.12);
+}
+#btn-park {
+  border-color: rgba(105,180,255,.42);
+}
+#btn-reverse.on {
+  border-color: #ffd18a;
+  box-shadow: 0 0 0 1px rgba(255,190,110,.35), 0 0 20px rgba(255,177,76,.24);
+}
+
+/* Diálogos e painéis de interiores com mais profundidade e separação */
+#dialogue, #call, #msg, .modal {
+  border: 1px solid rgba(105,243,255,.3);
+  box-shadow: 0 18px 48px rgba(0,0,0,.48), 0 0 24px rgba(56,190,220,.08);
+}
+#dlg-name, #call-speaker, #msg-title {
+  color: #f2fbff;
+  text-shadow: 0 0 12px rgba(105,243,255,.22);
+}
+#dlg-role, .muted, .panel-text small {
+  color: #aebed2;
+}
+.options button {
+  text-align: left;
+  border-color: rgba(105,243,255,.24);
+  background: linear-gradient(100deg, rgba(18,35,56,.94), rgba(19,13,39,.94));
+}
+.options button:hover, .options button:focus-visible {
+  border-color: #69f3ff;
+  background: linear-gradient(100deg, rgba(24,69,82,.94), rgba(36,20,59,.94));
+}
+
+/* A atmosfera não deve sacrificar legibilidade em telas pequenas. */
+@media (max-width: 760px) {
+  #drive-btns { padding: .38em; gap: .35em; }
+  #drive-speed { min-width: 3.8em; min-height: 3.8em; }
+  #drive-speed b { font-size: 1.28em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #drive-btns, #drive-speed, .options button { backdrop-filter: none; }
+}
