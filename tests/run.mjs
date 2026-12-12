@@ -93,11 +93,11 @@ try {
     done = await evaluate("document.title === 'done'");
   }
   const output = await evaluate("document.getElementById('out')?.textContent || ''");
-  const lines = output.split(/\\n| \\|\\| /);
+  const lines = output.split(/\n| \|\| /);
   const failures = lines.filter(line => /^(FAIL|EXCEPTION)/.test(line));
   for (const line of lines) if (!/fim do tópico/.test(line)) console.log(line);
   const passed = lines.filter(line => line.startsWith('OK')).length;
-  console.log(`\\n${done ? '' : '[tempo esgotado] '}OK: ${passed}  FALHAS: ${failures.length}`);
+  console.log('\n' + (done ? '' : '[tempo esgotado] ') + 'OK: ' + passed + '  FALHAS: ' + failures.length);
   process.exitCode = failures.length || !done ? 1 : 0;
   try { await send('Browser.close'); } catch {}
 } catch (error) {
