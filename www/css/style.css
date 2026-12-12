@@ -600,3 +600,97 @@ button.pad-focus { border-color: #fff !important; color: #fff; box-shadow: 0 0 0
 .node.cur text { fill: #fff; font-weight: 700; }
 .node.sel circle:not(.hit):not(.cur-ring) { stroke: #fff !important; stroke-width: 5; }
 .node .sel-badge { fill: #ffd23f; font-weight: 700; font-size: 14px; font-family: var(--head, sans-serif); }
+
+
+/* ============================================================
+   DETETIVE VANCE — acabamento visual noir (camada não invasiva)
+   Mantém layout, controles e lógica existentes.
+   ============================================================ */
+:root {
+  --panel: rgba(7, 11, 25, .88);
+  --line: rgba(72, 210, 232, .42);
+  --cyan: #69f3ff;
+  --pink: #ff65c8;
+  --purple: #8c70ff;
+  --text: #edf7ff;
+  --muted: #9eafc5;
+}
+#game {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(22, 38, 72, .18), transparent 68%),
+    #050711;
+}
+#game::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(3, 7, 17, .18), transparent 18%, transparent 78%, rgba(3, 7, 17, .28)),
+    radial-gradient(ellipse at center, transparent 52%, rgba(1, 4, 12, .34) 100%);
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, .28);
+}
+#screen {
+  filter: saturate(1.08) contrast(1.035);
+}
+button {
+  border-color: rgba(105, 243, 255, .28);
+  background: linear-gradient(180deg, rgba(24, 35, 61, .94), rgba(10, 16, 34, .96));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 5px 16px rgba(0,0,0,.2);
+  transition: background .18s ease, border-color .18s ease, color .18s ease,
+    box-shadow .18s ease, transform .18s ease;
+}
+button:hover, button:focus-visible, button.pad-focus {
+  border-color: var(--cyan);
+  background: linear-gradient(180deg, rgba(28, 62, 82, .96), rgba(12, 29, 48, .98));
+  box-shadow: 0 0 0 1px rgba(105,243,255,.35), 0 0 20px rgba(56,246,255,.2);
+}
+.panel, .modal {
+  background: linear-gradient(145deg, rgba(11, 18, 36, .96), rgba(8, 8, 23, .94));
+  border-color: rgba(105, 243, 255, .32);
+  box-shadow: 0 18px 55px rgba(0,0,0,.48), 0 0 28px rgba(56, 190, 220, .10),
+    inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter: blur(14px) saturate(1.18);
+}
+.panel-title, .modal-head {
+  text-shadow: 0 0 14px rgba(105,243,255,.25);
+}
+#hud {
+  background: linear-gradient(180deg, rgba(3,7,17,.92), rgba(3,7,17,.52) 68%, transparent);
+}
+#minimap {
+  border-color: rgba(105,243,255,.52);
+  box-shadow: 0 0 18px rgba(56,246,255,.10), inset 0 0 18px rgba(56,246,255,.06);
+}
+#toast, #prompt {
+  background: rgba(6, 14, 29, .94);
+  border-color: rgba(105,243,255,.52);
+  box-shadow: 0 10px 35px rgba(0,0,0,.38), 0 0 22px rgba(56,246,255,.12);
+  backdrop-filter: blur(12px);
+}
+#dlg-portrait, .call-side canvas {
+  border-color: rgba(105,243,255,.4);
+  box-shadow: 0 0 18px rgba(56,246,255,.10);
+}
+.ev-item.active, .options button.choice {
+  background: linear-gradient(100deg, rgba(56,246,255,.13), rgba(176,76,255,.08));
+}
+#drive-btns button, #btn-action, #joy {
+  box-shadow: 0 0 24px rgba(56,246,255,.16), inset 0 0 18px rgba(255,255,255,.05);
+}
+#btn-gas {
+  background: radial-gradient(circle at 35% 28%, rgba(125,255,107,.62), rgba(13,58,38,.94));
+}
+#btn-park {
+  background: radial-gradient(circle at 35% 28%, rgba(75,190,255,.62), rgba(12,34,72,.94));
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
