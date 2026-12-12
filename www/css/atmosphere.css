@@ -1,0 +1,18 @@
+/* Camada atmosférica opcional da cidade: não recebe eventos nem altera o canvas do jogo. */
+#city-weather {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .72;
+  mix-blend-mode: screen;
+}
+#hud, #touch, #drive-btns, #prompt, #toast, #save-ind,
+#msg, #call, #dialogue, .modal, .screen {
+  position: relative;
+  z-index: 4;
+}
+#screen { z-index: 0; }
+@media (prefers-reduced-motion: reduce) {
+  #city-weather { display: none; }
+}
